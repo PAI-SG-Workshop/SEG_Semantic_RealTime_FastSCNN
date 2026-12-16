@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| Fast-SCNN | M01 perception.segmentation | supervised | from_scratch | pass | 0.709 mean over 2 seeds (range 0.706 - 0.712) |
+| Fast-SCNN | M01 perception.segmentation | supervised | from_scratch | pass | 0.703 mean over 4 seeds (range 0.697 - 0.712) |
 
 ## Method
 
@@ -22,6 +22,8 @@ Paper: Poudel, Liwicki & Cipolla, Fast-SCNN, BMVC 2019 (arXiv:1902.04502)
 |---|---|---|---|---|---|---|---|
 | seg_fastscnn | 777 | pass | mIoU37_FL36Seg | 0.712 | 0.331 -> 0.082 | 0.58 | miou36_objects=0.704, peak_vram_gb=3.720, params=1159834 |
 | seg_fastscnn_s778 | 778 | pass | mIoU37_FL36Seg | 0.706 | 0.319 -> 0.081 | 0.58 | miou36_objects=0.698, peak_vram_gb=3.720, params=1159834 |
+| seg_fastscnn_s779 | 779 | pass | mIoU37_FL36Seg | 0.699 | 0.339 -> 0.082 | 0.58 | miou36_objects=0.690, peak_vram_gb=3.720, params=1159834 |
+| seg_fastscnn_s780 | 780 | pass | mIoU37_FL36Seg | 0.697 | 0.332 -> 0.082 | 0.57 | miou36_objects=0.689, peak_vram_gb=3.720, params=1159834 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -34,7 +36,7 @@ S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x 
 ## Reproduce
 
 ```bash
-git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948
+git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948   # FL36 generator + detector code
 export P2_ROOT=$PWD/p2 P2_OD_REPO=$PWD/od_repo   # FL36: generate with od_repo/data_processing_fl36.py into $P2_ROOT/datasets
 cd code && python data_prep.py fl36c && python data_prep.py semseg   # derived FL36-C / FL36_SemSeg
 python seg_train.py --model fastscnn --name seg_fastscnn --epochs 30
