@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "seg_fastscnn_model.pth",
+      "run": "seg_fastscnn",
+      "sha256": "a2297a4839262eccb5f7076719ac265a6f20dc57b7581460219c4bd0a5d3df1a",
+      "bytes": 4810018
+    }
+  ]
+}
